@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.E - Sistema de Análise Estrutural</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="main-wrapper">
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-icon">◈</span>
+                <h1> Classificador de Risco Estrutural</h1>
+            </div>
+            <p>Classificação de Risco por Métrica de Distância Mínima</p>
+        </header>
+
+        <section class="card">
+            <form id="calcForm">
+                <div class="input-grid">
+                    <div class="field">
+                        <label>Fissura (mm)</label>
+                        <input type="number" id="val_fissura" step="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="field">
+                        <label>Idade (Anos)</label>
+                        <input type="number" id="val_idade" step="1" required placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Umidade (%)</label>
+                        <input type="number" id="val_umidade" min="0" max="100" required placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Flecha (mm)</label>
+                        <input type="number" id="val_flecha" step="0.1" required placeholder="0.0">
+                    </div>
+                </div>
+
+                <div class="field select-field">
+                    <label>Métrica de Cálculo</label>
+                    <select id="metrica_escolhida">
+                        <option value="usual">Produto Interno Usual</option>
+                        <option value="ponderada">Produto Interno Ponderado</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="btn_run">Executar Análise Técnica</button>
+            </form>
+        </section>
+
+        <section id="resultContainer" class="result-card hidden">
+            <div class="res-header">
+                <span id="statusLabel">Análise Concluída</span>
+                <h2 id="finalClass">--</h2>
+            </div>
+            
+            <div class="res-stats">
+                <div class="stat">
+                    <small>Fator Crítico</small>
+                    <strong id="res_gargalo">--</strong>
+                </div>
+                <div class="stat">
+                    <small>Confiança</small>
+                    <strong id="res_confid">0%</strong>
+                </div>
+            </div>
+
+            <div class="res-footer">
+                <p id="res_msg"></p>
+                <code id="res_math"></code>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
